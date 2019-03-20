@@ -55,14 +55,14 @@ $theurl 在调用这个模板文件的脚本文件里定义，它就是记录列
 
 然后在结尾一句前加入
 
-`<!--{if $multi }-->
-<script type="text/javascript">
-        var elem = document.querySelector('.xld');
-        var infScroll = new InfiniteScroll(elem, {
-            path: 'home.php?mod=space&uid=$blog[uid]&do=$do&id=$id&page={{#}}#comment',
-            append: '.bbda',
-            history: false,
-        });
-</script>
-<!--{/if}-->`
+    <!--{if $multi }-->
+    <script type="text/javascript">
+            var elem = document.querySelector('.xld');
+            var infScroll = new InfiniteScroll(elem, {
+                path: 'home.php?mod=space&uid=$blog[uid]&do=$do&id=$id&page={{#}}#comment',
+                append: '.bbda',
+                history: false,
+            });
+    </script>
+    <!--{/if}-->
 
