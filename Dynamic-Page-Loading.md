@@ -4,13 +4,13 @@ Discuz网站里的很多网页因为内容过多无法一次性显示，所以�
 
 首先要引入这个函数文件，在文件 template/default/common/header_common.htm的尾部加上
 
-`<script src="https://unpkg.com/infinite-scroll@3/dist/infinite-scroll.pkgd.min.js"></script>`
+    <script src="https://unpkg.com/infinite-scroll@3/dist/infinite-scroll.pkgd.min.js"></script>
 
 这里我们直接使用内容分发网络(CDN)里的这个文件，也可以将它下载到服务器里使用。
 
 接下来要改翻页按钮组合，这是一个由 source/class/helper_page.php 里的函数multi提供的功能，在很多个模板文件里都是按类似于下面的方式使用的：
 
-`<!--{if $multi}--><div class="pgs cl mtm">$multi</div><!--{/if}-->`
+    <!--{if $multi}--><div class="pgs cl mtm">$multi</div><!--{/if}-->
 
 我们可以修改这个函数来给所有需要翻页的网页添加自动添页功能，也可以修改单个模板文件来给单个网页添加自动添页功能。本文考虑后者，它的好处是只需要修改模板文件，而且不影响其它网页。
 
@@ -18,24 +18,24 @@ Discuz网站里的很多网页因为内容过多无法一次性显示，所以�
 
 修改模板文件 template/default/home/space_doing.htm，首先删掉翻页按钮组：
 
-`<div class="pgs cl mtm">$multi</div>`
+    <div class="pgs cl mtm">$multi</div>
 
 然后在结尾一句
 
-`<!--{template common/footer}-->`
+    <!--{template common/footer}-->
 
 前加入
 
-`<!--{if $multi}-->
-<script type="text/javascript">
+    <!--{if $multi}-->
+    <script type="text/javascript">
         var elem = document.querySelector('.xld');
         var infScroll = new InfiniteScroll(elem, {
             path: '$theurl&page={{#}}',
             append: '.bbda',
             history: false,
         });
-</script>
-<!--{/if}-->`
+    </script>
+    <!--{/if}-->`
 
 代码中的xld和bbda是什么意思呢？检查一下记录列表页里的html元素结构不难发现，每个记录（包含它下面的所有回复）是一个具有bbda类名的元素，而所有这些元素都包含在一个具有xld类名的元素里。所以这句代码的意思就是在得到下一页的内容后，从中取出所有具有bbda类名的元素，把它们添加到具有xld类名的元素内容里。这也就是说从下一页的内容里取出所有的记录，加到当前的记录列表的尾部。
 
@@ -51,7 +51,7 @@ $theurl 在调用这个模板文件的脚本文件里定义，它就是记录列
 
 和上面的做法类似，修改模板文件 template/default/home/space_blog_view.htm，首先删掉翻页按钮组，
 
-`<div class="pgs cl mbm">$multi</div>`
+    <div class="pgs cl mbm">$multi</div>
 
 然后在结尾一句前加入
 
