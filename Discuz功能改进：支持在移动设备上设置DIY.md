@@ -1,12 +1,40 @@
 Discuz的很多网页上都有DIY区域供站长添加聚合网站内容的模块，特别是门户页和专题页没有固有内容其内容完全由DIY设定。但是设置这些模块却只能在电脑上完成，这是因为在手机和iPad上无法拖曳来选择适当的框架和模块。
 
+![](https://txgz999.github.io/discuz/mobile-diy-support/1.png)
 
 本文讨论下如何在移动设备上支持这个功能。这个功能的拖曳效果并不依赖html5，而是完全基于对鼠标事件的处理，而移动设备上不产生鼠标事件，这是这个功能在移动设备上不工作的主要原因。在移动设备上产生的是触摸事件，所以我们要将对mousedown, mousemove, mouseup事件的处理转化成对touchstart, touchmove, touchend事件的处理。其次触摸事件和鼠标事件的属性不尽相同，原来用于处理鼠标事件的代码要能适用于触摸事件得先对相关事件的属性做个转化。
 
 具体讲需要修改四个文件。
 
 1。template/default/common/header_diy.htm
-这个模板文件里提供各种供挑选的框架，我们需要在用户按上其中之一时和处理mousedown事件一样来处理touchstart事件，在这个事件的处理中启动框架的拖曳。将下面这段 改为
+
+这个模板文件里提供各种供挑选的框架，我们需要在用户按上其中之一时和处理mousedown事件一样来处理touchstart事件，在这个事件的处理中启动框架的拖曳。将下面这段 
+```html
+<ul id="contentframe" class="content hide">
+    <li><a href="javascript:;" id="frame_1" onmousedown="drag.createObj(event,'frame','1');" onfocus="this.blur();" data="$widthstr"><img src="{STATICURL}image/diy/layout-1.png" />100%{lang header_frame}</a></li>
+    <li><a href="javascript:;" id="frame_1_1" onmousedown="drag.createObj(event, 'frame', '1-1');" onfocus="this.blur();"><img src="{STATICURL}image/diy/layout-1-1.png" />1:1</a></li>
+    <li><a href="javascript:;" id="frame_1_2" onmousedown="drag.createObj(event,'frame','1-2');" onfocus="this.blur();"><img src="{STATICURL}image/diy/layout-1-2.png" />1:2</a></li>
+    <li><a href="javascript:;" id="frame_2_1" onmousedown="drag.createObj(event,'frame','2-1');" onfocus="this.blur();"><img src="{STATICURL}image/diy/layout-2-1.png" />2:1</a></li>
+    <li><a href="javascript:;" id="frame_1_3" onmousedown="drag.createObj(event,'frame','1-3');" onfocus="this.blur();"><img src="{STATICURL}image/diy/layout-1-3.png" />1:3</a></li>
+    <li><a href="javascript:;" id="frame_3_1" onmousedown="drag.createObj(event,'frame','3-1');" onfocus="this.blur();"><img src="{STATICURL}image/diy/layout-3-1.png" />3:1</a></li>
+    <li><a href="javascript:;" id="frame_1_1_1" onmousedown="drag.createObj(event,'frame','1-1-1');" onfocus="this.blur();" data="$widthstr"><img src="{STATICURL}image/diy/layout-1-1-1.png" />1:1:1</a></li>
+    <li><a href="javascript:;" id="frame_tab" onmousedown="drag.createObj(event,'tab');" onfocus="this.blur();" data="$widthstr"><img src="{STATICURL}image/diy/layout-tab.png" />tab{lang header_frame}</a></li>
+</ul>
+```
+改为
+```html
+<ul id="contentframe" class="content hide">
+    <li><a href="javascript:;" id="frame_1" onmousedown="drag.createObj(event,'frame','1');" ontouchstart="drag.createObj(event, 'frame', '1');" onfocus="this.blur();" data="$widthstr"><img src="{STATICURL}image/diy/layout-1.png" />100%{lang header_frame}</a></li>
+    <li><a href="javascript:;" id="frame_1_1" onmousedown="drag.createObj(event, 'frame', '1-1');" ontouchstart="drag.createObj(event, 'frame', '1-1');" onfocus="this.blur();"><img src="{STATICURL}image/diy/layout-1-1.png" />1:1</a></li>
+    <li><a href="javascript:;" id="frame_1_2" onmousedown="drag.createObj(event,'frame','1-2');" ontouchstart="drag.createObj(event, 'frame', '1-2');" onfocus="this.blur();"><img src="{STATICURL}image/diy/layout-1-2.png" />1:2</a></li>
+    <li><a href="javascript:;" id="frame_2_1" onmousedown="drag.createObj(event,'frame','2-1');" ontouchstart="drag.createObj(event, 'frame', '2-1');" onfocus="this.blur();"><img src="{STATICURL}image/diy/layout-2-1.png" />2:1</a></li>
+    <li><a href="javascript:;" id="frame_1_3" onmousedown="drag.createObj(event,'frame','1-3');" ontouchstart="drag.createObj(event, 'frame', '1-3');" onfocus="this.blur();"><img src="{STATICURL}image/diy/layout-1-3.png" />1:3</a></li>
+    <li><a href="javascript:;" id="frame_3_1" onmousedown="drag.createObj(event,'frame','3-1');" ontouchstart="drag.createObj(event, 'frame', '3-1');" onfocus="this.blur();"><img src="{STATICURL}image/diy/layout-3-1.png" />3:1</a></li>
+    <li><a href="javascript:;" id="frame_1_1_1" onmousedown="drag.createObj(event,'frame','1-1-1');" ontouchstart="drag.createObj(event, 'frame', '1-1-1');" onfocus="this.blur();" data="$widthstr"><img src="{STATICURL}image/diy/layout-1-1-1.png" />1:1:1</a></li>
+    <li><a href="javascript:;" id="frame_tab" onmousedown="drag.createObj(event,'tab');" ontouchstart="drag.createObj(event, 'tab');" onfocus="this.blur();" data="$widthstr"><img src="{STATICURL}image/diy/layout-tab.png" />tab{lang header_frame}</a></li>
+</ul>
+```
+
 2。template/default/portal/portalcp_diy.htm
 这个模板文件提供各种供挑选的模块。和1）一样，我们也要加上对touchstart事件的处理。将下面这句 改成
 3。static/js/common_diy.js
