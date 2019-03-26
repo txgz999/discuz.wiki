@@ -63,11 +63,34 @@ if (typeof Util.e.touches != "undefined" && Util.e.touches.length > 0) {
 ```
 新添的代码给触摸事件加上了clientX和clientY属性，因为原来的代码用鼠标事件的clientX和clientY属性的值来判断鼠标的当前位置。但触摸事件里没这两个属性。其原因是我们可以用多个手指同时触摸，所以可以有多个触摸点。因而我们代之以第一个触摸点的clientX和clientY的值。另外原来的代码用鼠标事件的which属性来判断用户按的是鼠标上的哪个按钮，只有当按的是左按钮时才激发拖曳，那时which的值是1。而在触摸事件里which虽然存在但总是0，我们需要把它设为1。但是这是个只读属性无法人为将它改成1，所以我们引入了一个新属性which2来替代which。
 
-(3b) 这个文件里有个Drag.toggleMenu函数是用来处理加到DIY区域上的模块的设置菜单的。其中下面这句 是使得当用户点击菜单外的区域时菜单会自动消失。但触摸移动设备时按触摸元素的不同常常不引发点击事件，所以我们要处理触摸事件，还要注意该处理只对触摸菜单外的元素才起作用。所以在上面这句后加上： 
+(3b) 这个文件里有个Drag.toggleMenu函数是用来处理加到DIY区域上的模块的设置菜单的。其中下面这句
+```javascript
+document.body.onclick = function (e) { Drag.prototype.removeMenu.call(_method, e); };
+```
+是使得当用户点击菜单外的区域时菜单会自动消失。但触摸移动设备时按触摸元素的不同常常不引发点击事件，所以我们要处理触摸事件，还要注意该处理只对触摸菜单外的元素才起作用。所以在上面这句后加上： 
+```javascript
+dom.ontouchstart = function (e) { e.stopPropagation(); }
+document.body.ontouchstart = function (e) { Drag.prototype.removeMenu.call(_method, e); };
+```
 
-(3c) 函数Drag.dragStart在拖曳开始时被调用。其中的下面这句 用Util.event.which来判别用户按下的鼠标按钮是否是左按钮的，只有在按下的是左按钮时才激发拖曳。鉴于我们在3a里改用了which2，所以这里要做相应的改动，把上面这句改为： 
+(3c) 函数Drag.dragStart在拖曳开始时被调用。其中的下面这句
+```javascript
+if (e.which != 1) { return false; }
+```
+用Util.event.which来判别用户按下的鼠标按钮是否是左按钮的，只有在按下的是左按钮时才激发拖曳。鉴于我们在3a里改用了which2，所以这里要做相应的改动，把上面这句改为： 
+```javascript
+if (e.which2 != 1) { return false; }
+```
 
-(3d) 在Drag.dragStart函数的末尾处理了mousemove事件，让被拖曳的框架或模块随鼠标移动： 我们在它的后面要加上对应的对touchmove事件的处理: 另外在移动设备上用手指划动会造成页面滚动。而当我们在拖曳框架或模块时，需要页面静止。多出来的那句造成了这个效果:
+(3d) 在Drag.dragStart函数的末尾处理了mousemove事件，让被拖曳的框架或模块随鼠标移动：
+```javascript
+document.onmousemove = function (e) { Drag.prototype.drag.call(_method, e); };
+```
+我们在它的后面要加上对应的对touchmove事件的处理: 
+```javascript
+document.ontouchmove = function (e) { Drag.prototype.drag.call(_method, e); };
+```
+另外在移动设备上用手指划动会造成页面滚动。而当我们在拖曳框架或模块时，需要页面静止。多出来的那句造成了这个效果:
 
 
 (3e) 函数Drag.dragEnd在拖曳结束时被调用，其中的下面两句重置了对鼠标事件的处理： 我们在它们的后面加上对相应触摸事件的处理： 
