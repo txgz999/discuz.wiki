@@ -88,22 +88,52 @@ document.onmousemove = function (e) { Drag.prototype.drag.call(_method, e); };
 ```
 我们在它的后面要加上对应的对touchmove事件的处理: 
 ```javascript
-document.ontouchmove = function (e) { Drag.prototype.drag.call(_method, e); };
+document.ontouchmove = function (e) { Drag.prototype.drag.call(_method, e); e.preventDefault(); };
 ```
-另外在移动设备上用手指划动会造成页面滚动。而当我们在拖曳框架或模块时，需要页面静止。多出来的那句造成了这个效果:
+另外在移动设备上用手指划动会造成页面滚动。而当我们在拖曳框架或模块时，需要页面静止。多出来的那句造成了这个结果。
 
+(3e) 函数Drag.dragEnd在拖曳结束时被调用，其中的下面两句重置了对鼠标事件的处理： 
+```javascript
+document.onmousemove = function(e){};
+document.onmouseup = '';
+```
+我们在它们的后面加上对相应触摸事件的处理： 
+```javascript
+document.ontouchmove = function (e) {};
+document.ontouchend = '';
+```
 
-(3e) 函数Drag.dragEnd在拖曳结束时被调用，其中的下面两句重置了对鼠标事件的处理： 我们在它们的后面加上对相应触摸事件的处理： 
-
-
-(3f) 我们不光可以通过拖曳在DIY区域上添加新框架和模块，还可以拖曳已经在DIY区域里的模块，将它们放在新的位置。函数 initMoveableArea 里的下面两句就是在相应的鼠标事件里加上拖曳效应 我们在它们的后面加上相应的对触摸事件的处理：
-
+(3f) 我们不光可以通过拖曳在DIY区域上添加新框架和模块，还可以拖曳已经在DIY区域里的模块，将它们放在新的位置。函数 initMoveableArea 里的下面两句就是在相应的鼠标事件里加上拖曳效应
+```javascript
+el.onmousedown = function (e) {Drag.prototype.dragStart.call(_method, e);};
+el.onmouseup = function (e) {Drag.prototype.dragEnd.call(_method, e);};
+```
+我们在它们的后面加上相应的对触摸事件的处理：
+```javascript
+el.ontouchstart = function (e) { Drag.prototype.initDragObj.call(_method, e); Drag.prototype.dragStart.call(_method, e); };
+el.ontouchend = function (e) { Drag.prototype.dragEnd.call(_method, e); };
+```
 
 4。static/js/portal_diy.js
 
-(4a) 在函数 drag.createObj 里有一句关于按下的鼠标按钮的判断，和3a一样，我们将下面这句 改为 
+(4a) 在函数 drag.createObj 里有一句关于按下的鼠标按钮的判断，和3a一样，我们将下面这句
+```javascript
+if(e.which != 1) {return false;}
+```
+改为 
+```javascript
+if(e.which2 != 1) {return false;}
+```
 
-(4b) 在同一个函数的尾部有代码在鼠标事件加上拖曳效应， 我们在它们的后面加上对相应触摸事件的处理：
+(4b) 在同一个函数的尾部有代码在鼠标事件加上拖曳效应，
+```javascript
+document.onmousemove = function (e){Drag.prototype.drag.call(_method, e);};
+document.onmouseup = function (e) { Drag.prototype.dragEnd.call(_method, e);};
+```
+我们在它们的后面加上对相应触摸事件的处理：
+```javascript
+document.ontouchmove = function (e) {Drag.prototype.drag.call(_method, e); e.preventDefault();};
+document.ontouchend = function (e) {Drag.prototype.dragEnd.call(_method, e);};
+```
 
-
-下载文件: http://www.bian-wang.com/discuz/data/userupload/10005/diy.zip （仅适用于DiscuzX 3.4 简体中文UTF-8版） 
+下载文件: [https://txgz999.github.io/discuz/diy-mobile-support/diy.zip](https://txgz999.github.io/discuz/diy-mobile-support/diy.zip) （仅适用于DiscuzX 3.4 简体中文UTF-8版） 
