@@ -136,4 +136,5 @@ document.ontouchmove = function (e) {Drag.prototype.drag.call(_method, e); e.pre
 document.ontouchend = function (e) {Drag.prototype.dragEnd.call(_method, e);};
 ```
 
+
 下载文件: [https://txgz999.github.io/discuz/diy-mobile-support/diy.zip](https://txgz999.github.io/discuz/diy-mobile-support/diy.zip) （仅适用于DiscuzX 3.4 简体中文UTF-8版） 
