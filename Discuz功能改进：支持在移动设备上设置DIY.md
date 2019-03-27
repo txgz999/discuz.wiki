@@ -1,4 +1,4 @@
-Discuz的很多网页上都有DIY区域供站长添加聚合网站内容的模块，特别是门户页和专题页没有固有内容其内容完全由DIY设定。但是设置这些模块却只能在电脑上完成，这是因为在手机和iPad上无法拖曳来选择适当的框架和模块。
+Discuz的很多网页上都有DIY区域供站长添加聚合网站内容的模块，特别是门户页和专题页没有固有内容其内容完全由DIY设定。但是设置这些模块却只能在电脑上完成，这是因为在手机和iPad上无法通过拖曳来选择适当的框架和模块。
 
 ![](https://txgz999.github.io/discuz/diy-mobile-support/1.png)
 
@@ -8,7 +8,7 @@ Discuz的很多网页上都有DIY区域供站长添加聚合网站内容的模�
 
 1。template/default/common/header_diy.htm
 
-这个模板文件里提供各种供挑选的框架，我们需要在用户按上其中之一时和处理mousedown事件一样来处理touchstart事件，在这个事件的处理中启动框架的拖曳。将下面这段 
+这个模板文件里提供供挑选的各种框架，我们需要在用户点上其中之一时和处理mousedown事件一样来处理touchstart事件，在这个事件的处理中启动框架的拖曳。将下面这段 
 ```html
 <ul id="contentframe" class="content hide">
     <li><a href="javascript:;" id="frame_1" onmousedown="drag.createObj(event,'frame','1');" onfocus="this.blur();" data="$widthstr"><img src="{STATICURL}image/diy/layout-1.png" />100%{lang header_frame}</a></li>
@@ -37,7 +37,7 @@ Discuz的很多网页上都有DIY区域供站长添加聚合网站内容的模�
 
 2。template/default/portal/portalcp_diy.htm
 
-这个模板文件提供各种供挑选的模块。和1）一样，我们也要加上对touchstart事件的处理。将下面这句
+这个模板文件提供供挑选的各种模块。和1）一样，我们也要加上对touchstart事件的处理。将下面这句
 ```html
 <li class="module-$skey"><label onmousedown="drag.createObj (event,'block','$skey');" onmouseover="className='hover';" onmouseout="this.className='';">$svalue[name]</label></li>
 ```
