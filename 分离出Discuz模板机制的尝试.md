@@ -24,22 +24,7 @@ include_once template("home/spacecp_blog");
 
 支持的标签 | 不支持的标签
 --------- | -----------
-* block
-* echo
-* eval
-* if/elseif/else
-* lang
-* loop
-* template
-* subtemplate
-| 
-* ad
-* avatar
-* block/1, block/2, et al
-* blockdata/1, blockdata/2, et al
-* csstemplate
-* date
-* hook
+block <br> echo <br> eval <br> if/elseif/else <br> lang <br> loop <br> template <br> subtemplate <br> | ad <br> avatar <br> block/1, block/2, et al <br> blockdata/1, blockdata/2, et al <br> csstemplate <br> date <br> hook
 
 
 下面着重介绍下我的程序与原来模板机制用法的细微不同之处：
@@ -53,15 +38,15 @@ Discuz支持一个叫csstemplate的标签，它的作用是从一个名叫module
 虽然Discuz模板支持使用语言包，但是并不让单个模板文件指明使用哪些个语言包文件，而是设立了模板可以使用哪些语言包文件的规则：它可以使用语言包根目录里的lang_template.php文件，以及下一层与该模板文件所在的模板文件根目录的第一层子目录同名的目录里的lang_template.php文件。我的程序也沿用了这个规则，但是允许每一层都提供lang_template.php文件。例如在模板根目录下的模板文件level1/level2/level3/test.htm 可以使用四个语言包根目录下的下列四个语言包文件：lang_template.php；level1/lang_template.php；level1/level2/lang_template.php 和
 level1/level2/level3/lang_template.php。另外在Discuz系统里语言包文件如果变了，Discuz并不会更新用到它的缓存文件。只有去管理中心里点击更新缓存按钮，变动后的语言包内容才会显示在网页上。在我的程序里当语言包文件被改动后，模板缓存文件会自动更新（在下节详述）。
 
-<br><br>
+##### 3. 自动检测和使用更新的CSS内容和语言包内容
 
-<b>3. 自动检测和使用更新的CSS内容和语言包内容</b><br>
 在一定设置下（在设置文件里将tplrefresh设为１），Discuz在使用模板前会用文件最后修改时间来判断缓存文件生成后，源文件是否有变化。如果发现源文件更新的话，就会重新生成并使用缓存文件。但是子模板的内容是嵌入进使用它的模板里的，如果单单子模板更新了，主模板如何能得知它需要嵌入新的子模板内容呢？ Discuz想到了这点，在（主）模板缓存文件的头部加上了对它包含的各个子模板文件是否改动过的检查。如果发现任何一个子模板文件在（主）模板缓存文件生成后有改动，就重新生成这个缓存文件。由于该缓存文件的内容已经被放在内存上在执行，新的缓存文件保存在硬盘上。所以这次执行的还是旧的缓存文件，新的缓存文件要等下次用到该模板时才会被使用。事实上有关子模板的更新办法同样适合于模板用到的其它资源：CSS文件和语言包文件。所以我的程序就是按这个办法在CSS文件和语言包文件有变动时自动更新主模板缓存的。
 
 
 要想在模板用到的那些资源有变动时，立刻就更新和使用新的缓存文件的话，我们需要把这模板依赖哪些资源文件这个信息单独存放（放在数据库里或用对每个模板用一个单独的文件来记录这些信息），在使用缓存文件之前，先检查那些文件是否有变，如果有，先更新缓存文件再执行。
 
 
-下载链接： <a href="http://www.bian-wang.com/discuz/data/userupload/10005/dztemplate.zip" target="_blank">http://www.bian-wang.com/discuz/data/userupload/10005/dztemplate.zip</a><br>
+下载链接： [https://txgz999.github.io/discuz/dztemplate/dztemplate.zip](https://txgz999.github.io/discuz/dztemplate/dztemplate.zip)
+
 
 05/31/2018 更新：加了js标签
