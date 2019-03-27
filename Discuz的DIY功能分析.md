@@ -108,7 +108,7 @@ Drag应该是common_diy.js里最主要的类。它里面含有很多成员：
 * dragObj: 当前拖曳的DOM元素
 * tmpBoxElement: 这个DOM元素代表了在拖曳过程中如果拖曳就此结束的话，被拖曳元素会落到的位置
 
-<p><a href="data/attachment/album/201811/26/002739dm8i8plz0c8auk0z.png" target="_blank"><img src="data/attachment/album/201811/26/002739dm8i8plz0c8auk0z.png"></a></p>
+![](https://txgz999.github.io/discuz/diy-analysis/2.png)
 
 
 它还跟踪和处理了各种鼠标事件，拖曳的功能和效果就是对这些事件的处理产生的。
