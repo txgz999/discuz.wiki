@@ -1,1 +1,1 @@
-Welcome to the discuz wiki!
+Discuz学习
