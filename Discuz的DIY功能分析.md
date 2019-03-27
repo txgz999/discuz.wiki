@@ -40,7 +40,7 @@
 ```
 在这个例子里，我们在门户页上加了一个1-1-1框架，并在该框架的左列加了两个模块:
 
-<p><a href="data/attachment/album/201811/22/000526mtrqqn8qr93g1rrw.png" target="_blank"><img src="data/attachment/album/201811/22/000526mtrqqn8qr93g1rrw.png"></a></p>
+![](https://txgz999.github.io/discuz/diy-analysis/1.png)
 
 这个DIY的设置保存在数据库的数表 common_diy_data 里，而其中每个模板的设置都存在数表 common_block 里。加上DIY设置内容的模板保存在文件 data/diy/template/default/portal/index.htm里，它对应的模板缓存文件是data/template/1_diy_portal_index.tpl.php里，两者的内容非常类似。
 ```html
