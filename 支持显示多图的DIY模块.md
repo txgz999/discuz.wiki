@@ -1,6 +1,6 @@
 Discuz提供了强大的聚合功能，网站里发布的文章日志记录和帖子里的内容都可以通过DIY模块来聚合起来集中显示。聚合起来的内容存放在单独的缓存数表里便于快速显示。但是聚合时提取的内容只是原来内容的一部分，有时会出现想要在DIY模块里显示的内容没在聚合内容里的情形。我们能不能把它们加到聚合内容里去呢？比如有些日志里有很多照片或图片，但聚合时则只能选取一张。有没有可能把日志里所有的图片都显示在DIY模块里呢？这就是本文要讨论的主题。
 
-*日志模块的组图显示*
+**日志模块的组图显示**
 
 1. 首先要修改模块文件source/class/block/space/space_blog.php
 
@@ -202,7 +202,7 @@ function _setGallery(el, rows, piclist, picheight) {
 'blockclass_blog_field_piclist' => '日志内所有图片',
 ```
 
-*文章模块的组图显示*
+**文章模块的组图显示**
 
 首先我们要修改文章模块文件source/class/block/portal/portal_article.php，做法和1是类似的，略有不同的地方是文章可以分页，我们要提取所有分页里的图片。
 
@@ -260,7 +260,7 @@ function getadditionalpages($aid) {
 ```
 
 
-* 记录模块的组图显示*
+**记录模块的组图显示**
 
 首先我们要修改记录模块文件source/class/block/space/space_doing.php，做法和1是类似的，略有不同的地方是我们不仅提取记录里的所有图片，还提取其所有回复里的图片。
 
