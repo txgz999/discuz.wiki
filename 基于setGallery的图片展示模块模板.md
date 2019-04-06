@@ -3,7 +3,7 @@
 <div class="module cl">
     <div class="gallery">
         [loop]
-        <a class="item" style="position: absolute;" style="position: absolute;" href="{url}"{target}>
+        <a class="item-template" style="position: absolute;" style="position: absolute;" href="{url}"{target}>
             <img src="{pic}" style="height: {picheight}px">
             <div style="background: rgba(0,0,0,0.3); color: white; font-size: 13px; position: absolute; left: 0; bottom: 0px; margin: 1px; height: 16px; overflow: hidden; width: 100%;">{title}</div>
         </a>
@@ -20,7 +20,7 @@
 <div class="module cl">
     <div class="gallery">
         [loop]
-        <a class="item" style="position: absolute;" style="position: absolute;" href="{url}"{target}>
+        <a class="item-template" style="position: absolute;" style="position: absolute;" href="{url}"{target}>
             <img src="{pic}" style="height: {picheight}px">
             <div style="background: rgba(0,0,0,0.3); color: white; font-size: 13px; position: absolute; left: 0; bottom: 0px; margin: 1px; height: 16px; overflow: hidden; width: 100%;">{title}</div>
         </a>
@@ -39,7 +39,7 @@
     <div style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 4px;"><em><a href="{url}"{target}>{title}</a></em>
     </div>
     <div class="gallery">
-        <div class="item" data="{piclist}">
+        <div class="item-template" data="{piclist}">
             <a href="{url}"{target}><img></a>
         </div>
     </div>
@@ -57,7 +57,7 @@
 <div style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 4px;"><em><a href="home.php?mod=space&uid={uid}"{target}>{username}</a>:<a href="{url}"{target}>{title}</a></em>
 </div>
 <div class="gallery">
-<div class="item" data="{piclist}">
+<div class="item-template" data="{piclist}">
 <a href="{url}"{target}><img></a></div>
 </div>
 <script>
@@ -72,7 +72,7 @@
 <div class="module cl xld">
     <div class="gallery">
         [loop] 
-        <div class="item" data="{piclist}">
+        <div class="item-template" data="{piclist}">
             <a href="{url}"{target}><img></a>
         </div>
         [/loop]
