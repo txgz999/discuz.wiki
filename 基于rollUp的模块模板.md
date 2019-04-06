@@ -28,3 +28,22 @@
     rollUp('rollingup');
 </script>
 ```
+
+3. [本站]动态滚动显示
+```html
+<div class="rollingup module cl xl xl1" style="overflow: hidden; height: 200px;">
+    <style scoped>b {font-weight: normal !important;}</style>
+    <div class="items">
+        [loop]
+        <div style="margin: 4px 4px 4px 6px; border-bottom: #ccc 1px dashed">
+            <img src="{pic}" /> {title}
+            <span class="xg1">{dateline}</span>
+            <div style="max-height: 18px; overflow: hidden;">{summary}</div>
+        </div>
+        [/loop]
+    </div>
+</div>
+<script>
+    rollUp('rollingup');
+</script>
+```
