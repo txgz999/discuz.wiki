@@ -52,7 +52,7 @@
     </div>
 </div>
 <script type="text/javascript">
-runCarousel2('{url}', '{piclist}'.split('|'), '{picwidth}', '{picheight}');
+    runCarousel2('{url}', '{piclist}'.split('|'), '{picwidth}', '{picheight}');
 </script>
 [/loop]
 ```
@@ -74,7 +74,7 @@ runCarousel2('{url}', '{piclist}'.split('|'), '{picwidth}', '{picheight}');
     </div>
 </div>
 <script type="text/javascript">
-runCarousel2('{url}', '{piclist}'.split('|'), '{picwidth}', '{picheight}');
+    runCarousel2('{url}', '{piclist}'.split('|'), '{picwidth}', '{picheight}');
 </script>
 [/loop]
 ```
