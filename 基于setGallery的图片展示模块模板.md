@@ -32,7 +32,42 @@
 </script>
 ```
 
-1. [本站]记录图片展示
+3. [本站]文章组图展示
+```html
+<div class="module cl xld">
+    [loop]
+    <div style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 4px;"><em><a href="{url}"{target}>{title}</a></em>
+    </div>
+    <div class="gallery">
+        <div class="item" data="{piclist}">
+            <a href="{url}"{target}><img></a>
+        </div>
+    </div>
+    <script>
+        setGallery('gallery', 0, {picheight});
+    </script>
+    [/loop]
+</div>
+```
+
+4. [本站]日志组图展示
+```html
+<div class="module cl xld">
+[loop]
+<div style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 4px;"><em><a href="home.php?mod=space&uid={uid}"{target}>{username}</a>:<a href="{url}"{target}>{title}</a></em>
+</div>
+<div class="gallery">
+<div class="item" data="{piclist}">
+<a href="{url}"{target}><img></a></div>
+</div>
+<script>
+    setGallery('gallery', 0, {picheight});
+</script>
+[/loop]
+</div>
+```
+
+5. [本站]记录图片展示
 ```html
 <div class="module cl xld">
     <div class="gallery">
