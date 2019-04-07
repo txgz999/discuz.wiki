@@ -1,7 +1,7 @@
 1. [本站]文章组图幻灯
 ```html
 [loop]
-<div class="container" style="margin-left: -15px; margin-right: -15px; width: auto;">
+<div class="container" style="margin-left: -15px; margin-right: -15px; margin-bottom: 10px; width: auto;">
     <div class="row">
         <div class="col">
             <div class='carousel slide' data-ride='carousel'>
@@ -20,7 +20,7 @@
 2. [本站]日志组图幻灯
 ```html
 [loop]
-<div class="container" style="margin-left: -15px; margin-right: -15px; width: auto;">
+<div class="container" style="margin-left: -15px; margin-right: -15px; margin-bottom: 10px; width: auto;">
     <div class="row">
         <div class="col">
             <div class='carousel slide' data-ride='carousel'>
