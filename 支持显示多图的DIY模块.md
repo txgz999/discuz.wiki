@@ -48,29 +48,27 @@ function getpiclist($message) {
 
 ２. 组图模板
 
-聚合数据里有了图片列信息后，还需要有个模块模板将它显示出来。在管理中心的门户-＞模块模板里添加一个关于日志模块的模板：
+聚合数据里有了图片列信息后，还需要有个模块模板将它显示出来。显示的办法有多种，比如可以将所有图片排成一行滚动显示，又如可以堆起来幻灯显示。下面讨论的办法是将图片从左往右再从上往下一一展示。在管理中心的门户-＞模块模板里添加一个关于日志模块的模板：
 ```html
 <div class="module cl xld">
     [loop]
     <div style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 4px;">
-        <em>
-            <a href="home.php?mod=space&uid={uid}"{target}>{username}</a>:
-            <a href="{url}"{target}>{title}</a>
-        </em>
+        <em>< a href="home.php?mod=space&uid={uid}"{target}>{username}</a>:< a href="{url}"{target}>{title}</a></em>
     </div>
     <div class="gallery">
+        <div class="item-template" data="{piclist}">
             <a href="{url}"{target}><img></a>
+        </div>
     </div>
     <script>
-        setGallery('gallery', 0, '{piclist}', {picheight});
+       setGallery('gallery', 0, {picheight});
     </script>
     [/loop]
 </div>
 ```
-模板定义里用到的函数setGallery将在下面定义，它接受四个参数：
+模板定义里用到的函数setGallery将在下面定义，它接受三个参数：
 * classname：容纳显示的组图容器元素的类名
 * rows：图片最多显示行数，超过部分不显示。如果值为零代表对行数没限制
-* piclist: 用管道分隔符分开的图片地址列
 * picheight：每行的高度
 
 3. 组图显示的客户端支持
@@ -96,44 +94,43 @@ function _addLoadEvent(func) {
     }
 }
 
-/* 
-1) the parameter classname is class name of the container element to display images.  In the template definition, this container should contain a template to be cloned for each image. We require that this container initially container one element, as template, only;  and the template contains one image element that should occupy the whole space, although it can contains other elements and the image element does not have to be its child
-2) the parameter rows decides the maximum rows used to display these images. 
-   If the value is 0, it means no limit to the rows.
-3) the parameter contains list of images to display, with pipe delimeter
-4) the parameter picheight defines the height of each row
-*/
-function setGallery(classname, rows, piclist, picheight) {
+// classname: class name of the container element to display images
+// rows: maximum rows to display, 0 means no limit
+// picheight: image display height, 0 means use the original image height
+function setGallery(classname, rows, picheight) {
     var gallery = $C(classname);
     for (var i = 0; i < gallery.length; i++) {
-        _setGallery(gallery[i], rows, piclist, picheight);
+        _setGallery(gallery[i], rows, picheight);
     }
 }
 
-function _setGallery(el, rows, piclist, picheight) {
+function _setGallery(el, rows, picheight) {
     if (el.id) return;
-    piclist = piclist.split('|');
-    if (typeof picheight === 'undefined') picheight = 200;
     el.id = 'g' + _randomInteger();
     el.style.position = 'relative';
     el.style.overflow = 'hidden';
     el.style.height = '10px';
-    var titem = el.firstElementChild;
-    if (titem.id) return;
-    el.removeChild(titem);
     var mainpiclist = [];
-    for (var i = 0; i < piclist.length; i++) {
-        var pic = piclist[i];
-        if (!pic) continue;
-        if (mainpiclist.indexOf(pic.toUpperCase()) >= 0) continue;
-        mainpiclist.push(pic.toUpperCase());
-        var nitem = titem.cloneNode(true);
-        nitem.style.display = '';
-        nitem.style.position = 'absolute';
-        nitem.style.visibility = 'hidden';
-        el.appendChild(nitem);
-        var nimg = nitem.getElementsByTagName('img')[0];
-        nimg.src = pic;
+    var items = $C('item-template', el);
+    for (var i = 0; i < items.length; i++) {
+        var item = items[i];
+        var piclist = item.getAttribute('data').split('|');
+        item.style.display = 'none';
+        item.removeAttribute('data');
+        for (var j = 0; j < piclist.length; j++) {
+            var pic = piclist[j];
+            if (!pic) continue;
+            if (mainpiclist.indexOf(pic.toUpperCase()) >= 0) continue;
+            mainpiclist.push(pic.toUpperCase());
+            var nitem = item.cloneNode(true);
+            nitem.style.display = '';
+            nitem.className = 'item';
+            nitem.style.position = 'absolute';
+            nitem.style.visibility = 'hidden';
+            el.appendChild(nitem);
+            var nimg = nitem.getElementsByTagName('img')[0];
+            nimg.src = pic;
+        }
     }
 
     _addLoadEvent(function () {
@@ -144,7 +141,7 @@ function _setGallery(el, rows, piclist, picheight) {
         var row = 0;
         var list = [];
         var mth = 0;
-        var items = el.children;
+        var items = $C('item', el);
         for (i = 0; i < items.length; i++) {
             var item = items[i];
             item.style.visibility = 'visible';
@@ -254,7 +251,23 @@ function getadditionalpages($aid) {
     return $content;
 }
 ```
-然后添加一个有关文章模块的模板，内容和2完全相同。3里加的javascript同样适用于文章，不需另作处理。和4类似要定义个字符串在文件source/language/lang_blockclass.php里：
+然后添加一个有关文章模块的模板，内容和2几乎相同但去掉了作者名:
+<xmp class="prettyprint"><div class="module cl xld">
+    [loop]
+    <div style="text-align: center; font-weight: bold; font-size: 18px; margin-bottom: 4px;">
+        <em><a href="{url}"{target}>{title}</a></em>
+    </div>
+    <div class="gallery">
+        <div class="item-template" data="{piclist}">
+            <a href="{url}"{target}><img></a>
+        </div>
+    </div>
+    <script>
+        setGallery('gallery', 0, {picheight});
+    </script>
+    [/loop]
+</div></xmp>
+3里加的javascript同样适用于文章，不需另作处理。和4类似要定义个字符串在文件source/language/lang_blockclass.php里：
 ```php
 'blockclass_article_field_piclist' => '文章内所有图片',
 ```
@@ -305,7 +318,20 @@ function getpiclist($doid, $message) {
     return $piclist;
 }
 ```
-然后添加一个有关记录模块的模板，内容和2完全相同。3里加的javascript同样适用于记录，不需另作处理。和4类似要定义个字符串在文件source/language/lang_blockclass.php里：
+然后添加一个有关记录模块的模板，内容和2类似:
+<xmp class="prettyprint"><div class="module cl xld">
+    <div class="gallery">
+        [loop] 
+        <div class="item-template" data="{piclist}">
+            <a href="{url}"{target}><img></a>
+        </div>
+        [/loop]
+    </div>
+    <script>
+        setGallery('gallery', 0, 150);
+    </script>
+</div></xmp>
+3里加的javascript同样适用于记录，不需另作处理。和4类似要定义个字符串在文件source/language/lang_blockclass.php里：
 ```php
 'blockclass_doing_field_piclist' => '记录下所有图片',
 ```
