@@ -1,6 +1,6 @@
 1. [本站]日志标题作者滚动
 ```html
-<div class="module cl xl xl1 rollingup" style="overflow: hidden; height: 200px;"">
+<div class="module cl xl xl1 rollingup" style="overflow: hidden; height: 200px;">
     <ul class="items">
         [loop]
         <li>
