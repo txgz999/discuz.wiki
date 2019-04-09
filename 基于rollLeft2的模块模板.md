@@ -1,4 +1,4 @@
-1. [本站]文章组图滚动显示
+1. [本站]文章组图移动显示
 ```html
 [loop]
 <div style="margin-bottom: 10px;">
@@ -27,7 +27,7 @@
 </script>
 ```
 
-2. [本站]日志组图滚动显示
+2. [本站]日志组图移动显示
 ```html
 [loop]
 <div style="margin-bottom: 10px;">
