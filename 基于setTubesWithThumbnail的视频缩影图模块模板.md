@@ -6,8 +6,7 @@
         <div class="item" data="{tubelist}" style="width: 300px; padding: 5px; position: relative;">
             <div>
                 <a>
-                    <img style="width: 100%;" onload="jQuery(this).next().show();"></img>
-                    <img src="static/image/common/vds.png" style="position: absolute; left:  0; bottom: 0; margin-left: 85%; margin-bottom: 40%; display: none;">
+                    <img style="width: 100%;"></img>
                 </a>
             </div>
             <p style="height: 24px; overflow: hidden;"><a href="{url}" title="{title}" class="title">{title}</a></p>
@@ -28,8 +27,7 @@
         <div class="item" data="{tubelist}" style="width: 300px; padding: 5px; position: relative;">
             <div>
                 <a>
-                    <img style="width: 100%;" onload="jQuery(this).next().show();"></img>
-                    <img src="static/image/common/vds.png" style="position: absolute; left:  0; bottom: 0; margin-left: 85%; margin-bottom: 40%; display: none;">
+                    <img style="width: 100%;"></img>
                 </a>
             </div>
             <p style="height: 24px; overflow: hidden;"><a href="{url}" title="{title}" class="title">{title}</a></p>
@@ -50,8 +48,7 @@
         <div class="item" data="{tubelist}" style="width: 300px; padding: 5px; position: relative;">
             <div>
                 <a>
-                    <img style="width: 100%;" onload="jQuery(this).next().show();"></img>
-                    <img src="static/image/common/vds.png" style="position: absolute; left:  0; bottom: 0; margin-left: 85%; margin-bottom: 40%; display: none;">
+                    <img style="width: 100%;"></img>
                 </a>
             </div>
             <p style="height: 24px; overflow: hidden;"><a href="{url}" title="{title}" class="title">{title}</a></p>
