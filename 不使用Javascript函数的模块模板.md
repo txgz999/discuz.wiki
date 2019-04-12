@@ -34,7 +34,6 @@
 [loop]
 <div style="margin: 4px 4px 4px 6px; border-bottom: #ccc 1px dashed"><img src="{pic}" /> {title}
 <span class="xg1">{dateline}</span>
-<div style="max-height: 18px; overflow: hidden;">{summary}</div>
 </div>
 [/loop]
 </div>
