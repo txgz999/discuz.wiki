@@ -1,5 +1,5 @@
 管理中心：界面-＞编辑器设置-＞Discuz! 代码
-在PHP７环境里，使用MD５和RANDOM的标签不显示内容
+在PHP７环境里，使用MD５和RANDOM的标签不显示内容。其原因是PHP7里，函数preg_replace不支持带/e的修饰符。
 
 １）添加文件 source/class/build/build_cache_bbcodes_callback.php
 ```php
