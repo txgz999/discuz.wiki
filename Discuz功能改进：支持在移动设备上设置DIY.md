@@ -1,6 +1,6 @@
 Discuz的很多网页上都有DIY区域供站长添加聚合网站内容的模块，特别是门户页和专题页没有固有内容其内容完全由DIY设定。但是设置这些模块却只能在电脑上完成，这是因为在手机和iPad上无法通过拖曳来选择适当的框架和模块。
 
-![](https://khanasif1.files.wordpress.com/2015/08/owner-resource-authentication-flow.jpg)
+![](https://txgz999.github.io/discuz/diy-mobile-support/1.png)
 
 本文讨论下如何在移动设备上支持这个功能。这个功能的拖曳效果并不依赖html5，而是完全基于对鼠标事件的处理，而移动设备上不产生鼠标事件，这是这个功能在移动设备上不工作的主要原因。在移动设备上产生的是触摸事件，所以我们要将对mousedown, mousemove, mouseup事件的处理转化成对touchstart, touchmove, touchend事件的处理。其次触摸事件和鼠标事件的属性不尽相同，原来用于处理鼠标事件的代码要能适用于触摸事件得先对相关事件的属性做个转化。
 
