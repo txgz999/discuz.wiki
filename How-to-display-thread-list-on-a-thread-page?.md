@@ -34,7 +34,7 @@ $threadlist = C::t('forum_thread')->get_threads_on_same_page($_G['tid'], 0, $_G[
 ３）在主题页对应的模板文件 template/default/forum/viewthread.htm 里显示该列表，下面的代码仅为示范，要改进的话建议参考 template/default/forum/forumdisplay_list.htm:
 ```html
 <ul>
-  <!--{$threadlist $key $thread}-->				
+  <!--{loop $threadlist $thread}-->				
   <li>
     <a href="forum.php?mod=viewthread&tid=$thread[tid]">$thread[subject]</a>
   </li>
