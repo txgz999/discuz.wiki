@@ -1,3 +1,5 @@
+Discuz系统里的ajax post功能是由函数_ajaxpost提供的。这个函数被包装在另一个函数ajaxpost里使用。这个包装的作用是使得这个函数只在需要使用它的网页才会被引入。
+
 函数_ajaxpost定义在文件 [static/js/ajax.js](https://github.com/codersclub/DiscuzX/blob/master/upload/static/js/ajax.js) 内。 它接受下列参数： 
 1. formid：要提交的表单的标识符
 1. showid: 显示服务器返回信息的DOM元素的标识符
