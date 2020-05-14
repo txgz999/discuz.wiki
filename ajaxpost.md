@@ -1,6 +1,4 @@
-函数_ajaxpost定义在文件 [static/js/ajax.js](https://github.com/codersclub/DiscuzX/blob/master/upload/static/js/ajax.js)内。
-
-_ajaxpost 接受下列参数： 
+函数_ajaxpost定义在文件 [static/js/ajax.js](https://github.com/codersclub/DiscuzX/blob/master/upload/static/js/ajax.js) 内。 它接受下列参数： 
 1. formid：要提交的表单的标识符
 1. showid: 显示服务器返回信息的DOM元素的标识符
 1. waitid：也许曾经是做为一个用于显示浏览器正在等待服务器回复的DOM元素的标识符，但在当前版本里并没使用。当前版本通过调用showloading函数，在等待服务器回复期间在页面右上角显示红底白字的"请稍候..."字样
