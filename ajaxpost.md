@@ -1,4 +1,4 @@
-函数_ajaxpost定义在文件static/js/ajax.js里 https://github.com/codersclub/DiscuzX/blob/master/upload/static/js/ajax.js
+函数_ajaxpost定义在文件 [static/js/ajax.js](https://github.com/codersclub/DiscuzX/blob/master/upload/static/js/ajax.js)内。
 
 _ajaxpost 接受下列参数： 
 1. formid：要提交的表单的标识符
