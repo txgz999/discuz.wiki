@@ -1,6 +1,6 @@
 Discuz系统里的AJAX post功能是由函数_ajaxpost提供的。这个函数被包装在另一个函数ajaxpost里使用。这个包装的作用是使得这个函数只在需要使用它的网页才会被引入。
 
-函数_ajaxpost定义在文件 [static/js/ajax.js](https://github.com/codersclub/DiscuzX/blob/master/upload/static/js/ajax.js) 内。 它接受下列六个参数值： 
+函数_ajaxpost定义在文件 [static/js/ajax.js](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/ajax.js#L47) 内。 它接受下列六个参数值： 
 1. formid：要提交的表单的标识符
 1. showid: 显示服务器返回信息的DOM元素的标识符
 1. waitid：也许曾经是做为一个用于显示浏览器正在等待服务器回复的DOM元素的标识符，但在当前版本（3.4)里并没使用。当前版本通过调用showloading函数，在等待服务器回复期间在页面右上角显示红底白字的"请稍候..."字样
