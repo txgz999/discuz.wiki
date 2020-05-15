@@ -8,4 +8,4 @@ Discuz系统里的AJAX post功能是由函数_ajaxpost提供的。这个函数�
 1. submitbtn： 一个在浏览器等待服务器回复时需要禁用的按钮的标识符
 1. recall：一个在收到服务器回复后需要调用的函数
 
-包装_ajaxpost的函数ajaxpost则定义在 static/js/common.js 里。该文件被所有网页引入。ajaxpost和_ajaxpost有同样的参数。它在Discuz源码里被使用了一百多处，在绝大多数情况下它被赋予了前两个参数值。
+包装_ajaxpost的函数ajaxpost则定义在 static/js/common.js 里。该文件被所有网页引入。ajaxpost和_ajaxpost有同样的参数。它在Discuz源码里被使用了一百余处，在绝大多数情况下它被赋予了前两个参数值。
