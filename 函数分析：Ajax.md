@@ -32,7 +32,7 @@ x.get('home.php?mod=misc&ac=ajax&op=comment&inajax=1&cid='+id, function(s){
     newdl.innerHTML = s;
 });
 ```
-从这个例子可见，如果回复仅仅是HLML内容，用 aj.get 将该内容加入网页是很方便的。
+从这个例子可见，如果回复仅仅是HLML内容，用 aj.get 将该内容加入网页是很方便的。缺点是在这段代码允许期间页面上没有显示浏览器正在等待服务器返回内容，所以只适用于服务器能很快回复的情形。
 
 
 
