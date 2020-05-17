@@ -23,4 +23,4 @@ aj.get 接受两个参数：
 1. targetUrl: AJAX请求得到的资源的路径，这是个必须提供的参数值
 1. resultHandle：这是一个在处理服务器回复时会被调用的函数，它接受两个参数：
    1. 已经将格式包装去掉后的服务器返回内容
-   2. aj物体，以便于resultHandle使用它的其它方法，如果resultHandle只需要处理服务器返回内容，就不需要使用这个参数值了
+   2. aj物体，以便于resultHandle使用它的性质或方法，如果resultHandle只需要处理服务器返回内容，就不需要使用这个参数值了。在Discuz源码里几乎不使用
