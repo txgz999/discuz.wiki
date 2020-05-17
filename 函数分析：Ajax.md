@@ -17,7 +17,7 @@ Ajax函数的两个参数值直接就赋给了aj物体，另外aj物体还提供
 
 aj物体在它提供AJAX功能的方法被调用时，会向服务器发送AJAX请求targetUrl，在等待回复期间，它会在由waitId指明的DOM元素里显示浏览器正处于等待服务器回复的状态，显示的内容是一个名为loading.gif的图片和由loading指明的字符串。而在得到服务器回复后它就按rectType指明的格式将回复的内容提取出来，交给resultHandle来处理。
 
-aj物体提供AJAX功能的方法主要有两个：get和post。
+aj物体提供AJAX功能的方法有四个：get，post，getJSON 和 getHTML。
 
 aj.get 接受两个参数：
 1. targetUrl: AJAX请求得到的资源的路径，这是个必须提供的参数值
@@ -35,4 +35,10 @@ x.get('home.php?mod=misc&ac=ajax&op=comment&inajax=1&cid='+id, function(s){
 从这个例子可见，如果回复仅仅是HLML内容，用 aj.get 将该内容加入网页是很方便的。缺点是在这段代码允许期间页面上没有显示浏览器正在等待服务器返回内容，所以只适用于服务器能很快回复的情形。
 
 
+aj.post 接受三个参数，第一和第三个参数和 aj.get 里的两个参数作用相同
+1. targetUrl
+1. sendString：字符串，表示请求的body部分的内容
+1. resultHandle
+
+这个函数在Discuz源码里只用过两次。
 
