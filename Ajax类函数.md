@@ -1,0 +1,1 @@
+Ajax类函数定义在Discuz一个最基础的javascript文件 [static/js/common.js](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L204) 里。
