@@ -1,6 +1,6 @@
 Ajax函数定义在Discuz一个最基础的javascript文件 [static/js/common.js](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L204) 里。它既包装了浏览器提供AJAX功能的XMLHttpRequest物体，也包装了IE7.0以前提供类似功能的ActiveX控件， 参见 https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest_in_IE6 。所以它支持多种浏览器。
 
-Ajax函数的定义里造了一个物体（又称对象）并赋予那个物体多个方法，最后返回那个物体。在Discuz源码里多将Ajax当成类的构造函数来使用，有93处之多。也许因为这个原因，函数名以大写字母开头。关于javascript里允许在类构造函数里返回物体的做法见 https://javascript.info/constructor-new#return-from-constructors 里的说明。但其实将它做为类构造函数没有意义，因为从函数定义看它就是个普通的函数，它的作用就是构造和返回一个具有一定方法的物体。做为类构造函数和做为普通函数使用的效果相同，确实在Discuz里也有3处将它做为普通函数使用，在 [static/js/forum.js](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/forum.js#L643) 里就能找到一处。
+Ajax函数的定义里造了一个物体（又称对象）并赋予那个物体多个方法，最后返回那个物体。在Discuz源码里几乎都将Ajax当成类的构造函数来使用，有93处之多。也许因为这个原因，函数名以大写字母开头。关于javascript里允许在类构造函数里返回物体的做法见 https://javascript.info/constructor-new#return-from-constructors 里的说明。但其实将它做为类构造函数没有意义，因为从函数定义看它就是个普通的函数，它的作用就是构造和返回一个具有一定方法的物体。做为类构造函数和做为普通函数使用的效果相同，确实在Discuz里也有3处将它做为普通函数使用，在 [static/js/forum.js](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/forum.js#L643) 里就能找到一处。
 
 Ajax函数接受两个参数：
 1. recvType: 服务器返回内容的格式，可以是JSON, HTML和XML，默认是XML。不同的格式需要不同的方法提取回复里的内容
