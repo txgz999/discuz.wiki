@@ -1,1 +1,3 @@
-Ajax类函数定义在Discuz一个最基础的javascript文件 [static/js/common.js](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L204) 里。它既包装了浏览器提供AJAX功能的XMLHttpRequest物体，也包装了IE7.0以前提供类似功能的ActiveX控件， 参见 https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest_in_IE6。所以它支持多种浏览器。
+Ajax函数定义在Discuz一个最基础的javascript文件 [static/js/common.js](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L204) 里。它既包装了浏览器提供AJAX功能的XMLHttpRequest物体，也包装了IE7.0以前提供类似功能的ActiveX控件， 参见 https://developer.mozilla.org/en-US/docs/Web/API/XMLHttpRequest/Using_XMLHttpRequest_in_IE6。所以它支持多种浏览器。
+
+Ajax函数的定义里造了一个物体，并赋予那个物体多个方法，最后返回那个物体。在Discuz源码里多将Ajax当成类的构造函数来使用，有93处之多。但其实这种做法没有意义，因为这个函数就是个普通的函数，它的作用就是构造和返回一个具有一定方法的物体。在Discuz里也有3处将它做为普通函数使用，在 [static/js/forum.js]() 里就有一处。
