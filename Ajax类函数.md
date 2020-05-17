@@ -1,1 +1,1 @@
-Ajax类函数定义在Discuz一个最基础的javascript文件 [static/js/common.js](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L204) 里。
+Ajax类函数定义在Discuz一个最基础的javascript文件 [static/js/common.js](https://github.com/codersclub/DiscuzX/blob/34d83a7989e32fea53881095102e3d1c8383a384/upload/static/js/common.js#L204) 里。它包装了浏览器提供AJAX功能的XMLHttpRequest，而对不支持这个函数的老版本的IE则包装了提供类似功能的ActiveXObject。
